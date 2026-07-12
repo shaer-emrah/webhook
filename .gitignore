@@ -1,0 +1,6 @@
+node_modules
+.env
+server/build
+server/node_modules
+server/webhook-logs
+

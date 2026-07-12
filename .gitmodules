@@ -1,0 +1,3 @@
+[submodule "internal-sdk"]
+	path = internal-sdk
+	url = git@shaer:shaer-ai/internal-sdk.git

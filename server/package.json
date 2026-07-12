@@ -1,0 +1,28 @@
+{
+  "name": "shaer-webhook-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/index.test.ts test/routes/health/routes.test.ts test/routes/webhooks.test.ts test/services/safeEnv.test.ts test/services/recoveryJob.test.ts",
+    "compose:down": "docker compose --env-file ../.env -f ../internal-sdk/docker/docker-compose.yml down -v",
+    "compose:up": "docker compose --env-file ../.env -f ../internal-sdk/docker/docker-compose.yml up -d --wait && docker compose --profile bootstrap --env-file ../.env -f ../internal-sdk/docker/docker-compose.yml run --rm minio-bootstrap"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.840.0",
+    "@aws-sdk/client-sqs": "^3.840.0",
+    "dotenv": "^16.6.1",
+    "envalid": "^8.0.0",
+    "fastify": "^5.6.2",
+    "ioredis": "^5.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.2"
+  }
+}
+
