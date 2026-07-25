@@ -194,7 +194,7 @@ export function createTestRuntime(options: {
   const config: RuntimeConfig = {
     environment: options.environment ?? "development",
     publicWebhookBaseUrl: "https://example.com",
-    webhookBucket: "shaer-webhooks",
+    webhookBucket: "shaer-events",
     queueUrls: {
       stripe: "https://example.com/stripe",
       twilio: "https://example.com/twilio",
@@ -221,4 +221,3 @@ export function createTestRuntime(options: {
     async close() {},
   } satisfies AppRuntime;
 }
-

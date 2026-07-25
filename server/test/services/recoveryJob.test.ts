@@ -39,7 +39,7 @@ test("recovery replays local queue-failed items and archives them", async () => 
       twilio: "twilio-url",
       jobber: "jobber-url",
     },
-    webhookBucket: "shaer-webhooks",
+    webhookBucket: "shaer-events",
     localLogRoot: localRoot,
     now: new Date("2026-07-11T18:00:00.000Z"),
   });
@@ -81,7 +81,7 @@ test("recovery uploads local s3-failed items without requeueing", async () => {
       twilio: "twilio-url",
       jobber: "jobber-url",
     },
-    webhookBucket: "shaer-webhooks",
+    webhookBucket: "shaer-events",
     localLogRoot: localRoot,
     now: new Date("2026-07-11T18:00:00.000Z"),
   });
@@ -108,7 +108,7 @@ test("recovery replays S3 queue-failed items and moves them to requests", async 
   const key = buildS3Key("queue-failed", "stripe", envelope.receivedAt, envelope.eventFingerprint);
 
   await putJsonToS3(s3Client, {
-    bucket: "shaer-webhooks",
+    bucket: "shaer-events",
     key,
     body: envelope,
   });
@@ -123,7 +123,7 @@ test("recovery replays S3 queue-failed items and moves them to requests", async 
       twilio: "twilio-url",
       jobber: "jobber-url",
     },
-    webhookBucket: "shaer-webhooks",
+    webhookBucket: "shaer-events",
     localLogRoot: localRoot,
     now: new Date("2026-07-11T18:00:00.000Z"),
   });
@@ -184,7 +184,7 @@ test("recovery exhausts events after the twentieth failed internal retry", async
       twilio: "twilio-url",
       jobber: "jobber-url",
     },
-    webhookBucket: "shaer-webhooks",
+    webhookBucket: "shaer-events",
     localLogRoot: localRoot,
     now: new Date("2026-07-11T18:00:00.000Z"),
   });

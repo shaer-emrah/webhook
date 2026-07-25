@@ -14,7 +14,7 @@ test("app.close delegates shutdown to the runtime", async () => {
     config: {
       environment: "development",
       publicWebhookBaseUrl: "https://example.com",
-      webhookBucket: "shaer-webhooks",
+      webhookBucket: "shaer-events",
       queueUrls: {
         stripe: "stripe",
         twilio: "twilio",
@@ -50,7 +50,7 @@ test("test app close delegates shutdown to its injected runtime", async () => {
       config: {
         environment: "development",
         publicWebhookBaseUrl: "https://example.com",
-        webhookBucket: "shaer-webhooks",
+        webhookBucket: "shaer-events",
         queueUrls: {
           stripe: "stripe",
           twilio: "twilio",

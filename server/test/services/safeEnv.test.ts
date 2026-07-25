@@ -13,7 +13,7 @@ const validEnv = {
   AWS_SQS_ENDPOINT: "http://localhost:9324",
   AWS_S3_ENDPOINT: "http://localhost:9000",
   AWS_S3_FORCE_PATH_STYLE: "true",
-  S3_WEBHOOK_BUCKET: "shaer-webhooks",
+  S3_WEBHOOK_BUCKET: "shaer-events",
   SQS_STRIPE_QUEUE_URL: "https://example.com/stripe",
   SQS_TWILIO_QUEUE_URL: "https://example.com/twilio",
   SQS_JOBBER_QUEUE_URL: "https://example.com/jobber",
@@ -30,7 +30,7 @@ const validEnv = {
 test("createSafeEnv accepts the webhook environment", () => {
   const env = createSafeEnv(validEnv, { reporter: null });
 
-  assert.equal(env.S3_WEBHOOK_BUCKET, "shaer-webhooks");
+  assert.equal(env.S3_WEBHOOK_BUCKET, "shaer-events");
   assert.equal(env.SQS_JOBBER_QUEUE_URL, "https://example.com/jobber");
   assert.equal(env.VALKEY_PASSWORD, "password");
 });
@@ -54,4 +54,3 @@ for (const key of [
     assert.throws(() => createSafeEnv(env, { reporter: null }));
   });
 }
-
